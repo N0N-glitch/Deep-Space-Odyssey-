@@ -2,51 +2,50 @@
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Nave Espacial — Exploração Estelar</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
+<title>Deep Space Odyssey</title>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <canvas id="cena"></canvas>
 
-<!-- Tela de seleção de facção -->
+<!-- Seleção de facção -->
 <main id="selecao">
-  <h1>Escolha seu caminho</h1>
-  <p class="sub">Sua filosofia define o que você pode fazer em cada mundo.</p>
+  <h1>Deep Space Odyssey</h1>
+  <p class="sub">Escolha sua origem. Cada facção começa com uma vantagem.</p>
   <div class="faccoes">
-    <button class="faccao" data-f="federacao"><h2>Federação Unificada</h2><p>Diplomacia pacífica, ciência e cooperação.</p></button>
-    <button class="faccao" data-f="coletivo"><h2>O Coletivo Cibernético</h2><p>Assimilação e eficiência. A Mente Coletiva dá ordens e cobra obediência.</p></button>
-    <button class="faccao" data-f="imperio"><h2>Império Sideral</h2><p>Conquista militar estrita. Diplomacia é proibida.</p></button>
-    <button class="faccao" data-f="vagantes"><h2>Os Desgarrados</h2><p>Neutralidade total: comércio, contratos, diplomacia ou conquista.</p></button>
+    <button class="faccao" data-f="nova"><h2>Diretório de Nova Terra</h2><p>Velocidade: motor de dobra mais rápido e nave ágil.</p></button>
+    <button class="faccao" data-f="malha"><h2>A Malha</h2><p>Defesa: os melhores escudos e casco reforçado.</p></button>
+    <button class="faccao" data-f="krell"><h2>Legião Krell</h2><p>Ofensiva: canhões com muito mais dano.</p></button>
+    <button class="faccao" data-f="sem"><h2>Os Sem-Bandeira</h2><p>Neutros: sem bônus, mas negociam melhor com todos.</p></button>
   </div>
 </main>
 
 <!-- HUD -->
 <header id="hud" class="painel oculto">
-  <span id="hudFaccao"></span>
-  <span>Pontos: <b id="hudPontos">0</b></span>
-  <span>Recursos: <b id="hudRec">0</b></span>
-  <span>Ciclo: <b id="hudCiclo">0</b></span>
+  <div class="barra"><span>Casco</span><i><b id="bCasco"></b></i></div>
+  <div class="barra"><span>Escudo</span><i><b id="bEsc" class="azul"></b></i></div>
+  <span>Créditos: <b id="hCred"></b></span>
+  <span>Minérios: <b id="hMin"></b></span>
+  <span>Vel: <b id="hVel"></b></span>
 </header>
 
-<!-- Telemetria do planeta -->
-<aside id="telemetria" class="painel oculto">
-  <button id="fechar" aria-label="Fechar">×</button>
-  <h2 id="pNome"></h2>
-  <p id="pStatus" class="status"></p>
-  <dl>
-    <dt>Atmosfera</dt><dd id="pAtm"></dd>
-    <dt>Composição</dt><dd id="pComp"></dd>
-    <dt>Bioma</dt><dd id="pBioma"></dd>
-    <dt>Controle</dt><dd id="pControle"></dd>
-  </dl>
-  <div id="acoes"></div>
-</aside>
+<div id="aviso" class="painel oculto"></div>
+<div id="acoes" class="oculto"></div>
 
-<!-- Registro de eventos -->
+<!-- Controles de toque / teclado (WASD ou setas, W/S acelera, Espaço = dobra) -->
+<nav id="ctrl" class="oculto">
+  <div class="dpad">
+    <button data-k="up">▲</button><button data-k="left">◀</button><button data-k="right">▶</button><button data-k="down">▼</button>
+  </div>
+  <div class="mot">
+    <button data-k="warp">Dobra</button><button data-k="acc">Acelerar</button><button data-k="brake">Frear</button>
+  </div>
+</nav>
+
 <div id="log" class="painel oculto"></div>
 
-<!-- Modal tático (diretrizes do Coletivo, mensagens) -->
+<!-- Modal único: encontros, loja e mensagens -->
 <div id="modal" class="oculto">
   <div class="painel caixa">
     <h2 id="mTitulo"></h2>
