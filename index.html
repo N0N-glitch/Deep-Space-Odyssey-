@@ -1,1 +1,61 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nave Espacial — Exploração Estelar</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="cena"></canvas>
 
+<!-- Tela de seleção de facção -->
+<main id="selecao">
+  <h1>Escolha seu caminho</h1>
+  <p class="sub">Sua filosofia define o que você pode fazer em cada mundo.</p>
+  <div class="faccoes">
+    <button class="faccao" data-f="federacao"><h2>Federação Unificada</h2><p>Diplomacia pacífica, ciência e cooperação.</p></button>
+    <button class="faccao" data-f="coletivo"><h2>O Coletivo Cibernético</h2><p>Assimilação e eficiência. A Mente Coletiva dá ordens e cobra obediência.</p></button>
+    <button class="faccao" data-f="imperio"><h2>Império Sideral</h2><p>Conquista militar estrita. Diplomacia é proibida.</p></button>
+    <button class="faccao" data-f="vagantes"><h2>Os Desgarrados</h2><p>Neutralidade total: comércio, contratos, diplomacia ou conquista.</p></button>
+  </div>
+</main>
+
+<!-- HUD -->
+<header id="hud" class="painel oculto">
+  <span id="hudFaccao"></span>
+  <span>Pontos: <b id="hudPontos">0</b></span>
+  <span>Recursos: <b id="hudRec">0</b></span>
+  <span>Ciclo: <b id="hudCiclo">0</b></span>
+</header>
+
+<!-- Telemetria do planeta -->
+<aside id="telemetria" class="painel oculto">
+  <button id="fechar" aria-label="Fechar">×</button>
+  <h2 id="pNome"></h2>
+  <p id="pStatus" class="status"></p>
+  <dl>
+    <dt>Atmosfera</dt><dd id="pAtm"></dd>
+    <dt>Composição</dt><dd id="pComp"></dd>
+    <dt>Bioma</dt><dd id="pBioma"></dd>
+    <dt>Controle</dt><dd id="pControle"></dd>
+  </dl>
+  <div id="acoes"></div>
+</aside>
+
+<!-- Registro de eventos -->
+<div id="log" class="painel oculto"></div>
+
+<!-- Modal tático (diretrizes do Coletivo, mensagens) -->
+<div id="modal" class="oculto">
+  <div class="painel caixa">
+    <h2 id="mTitulo"></h2>
+    <p id="mTexto"></p>
+    <div id="mBotoes"></div>
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
