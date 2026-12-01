@@ -1,58 +1,52 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="pt">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
+<meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
 <title>Deep Space Odyssey</title>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<canvas id="cena"></canvas>
+<canvas id="gl"></canvas>
 
-<!-- Seleção de facção -->
-<main id="selecao">
-  <h1>Deep Space Odyssey</h1>
-  <p class="sub">Escolha sua origem. Cada facção começa com uma vantagem.</p>
-  <div class="faccoes">
-    <button class="faccao" data-f="nova"><h2>Diretório de Nova Terra</h2><p>Velocidade: motor de dobra mais rápido e nave ágil.</p></button>
-    <button class="faccao" data-f="malha"><h2>A Malha</h2><p>Defesa: os melhores escudos e casco reforçado.</p></button>
-    <button class="faccao" data-f="krell"><h2>Legião Krell</h2><p>Ofensiva: canhões com muito mais dano.</p></button>
-    <button class="faccao" data-f="sem"><h2>Os Sem-Bandeira</h2><p>Neutros: sem bônus, mas negociam melhor com todos.</p></button>
+<div id="hud" class="hide">
+  <div id="bars">
+    <label>PROTEÇÃO<b><i id="b-prot"></i></b></label>
+    <label>SUPORTE DE VIDA<b><i id="b-life"></i></b></label>
+    <label>COMBUSTÍVEL<b><i id="b-fuel"></i></b></label>
+    <label>ESCUDO<b><i id="b-sh"></i></b></label>
+    <label>CASCO<b><i id="b-hull"></i></b></label>
   </div>
-</main>
-
-<!-- HUD -->
-<header id="hud" class="painel oculto">
-  <div class="barra"><span>Casco</span><i><b id="bCasco"></b></i></div>
-  <div class="barra"><span>Escudo</span><i><b id="bEsc" class="azul"></b></i></div>
-  <span>Créditos: <b id="hCred"></b></span>
-  <span>Minérios: <b id="hMin"></b></span>
-  <span>Vel: <b id="hVel"></b></span>
-</header>
-
-<div id="aviso" class="painel oculto"></div>
-<div id="acoes" class="oculto"></div>
-
-<!-- Controles de toque / teclado (WASD ou setas, W/S acelera, Espaço = dobra) -->
-<nav id="ctrl" class="oculto">
-  <div class="dpad">
-    <button data-k="up">▲</button><button data-k="left">◀</button><button data-k="right">▶</button><button data-k="down">▼</button>
-  </div>
-  <div class="mot">
-    <button data-k="warp">Dobra</button><button data-k="acc">Acelerar</button><button data-k="brake">Frear</button>
-  </div>
-</nav>
-
-<div id="log" class="painel oculto"></div>
-
-<!-- Modal único: encontros, loja e mensagens -->
-<div id="modal" class="oculto">
-  <div class="painel caixa">
-    <h2 id="mTitulo"></h2>
-    <p id="mTexto"></p>
-    <div id="mBotoes"></div>
+  <div id="info"></div>
+  <canvas id="radar" width="120" height="120"></canvas>
+  <div id="cross"></div>
+  <div id="notes"></div>
+  <div id="dir"></div>
+  <div id="inv"></div>
+  <div id="joy"><i id="knob"></i></div>
+  <div id="btns">
+    <button data-k="w">ACEL</button>
+    <button data-k="s">FREIO</button>
+    <button data-k="shift">PULSE</button>
+    <button data-k="f">FOGO/MINAR</button>
+    <button data-k="q">SCAN</button>
+    <button data-k="e" id="btn-e">SAIR</button>
+    <button data-k="m">MAPA</button>
+    <button data-k="v">CÂM</button>
   </div>
 </div>
+
+<div id="menu" class="panel">
+  <h1>DEEP SPACE ODYSSEY</h1>
+  <p>Escolha sua facção</p>
+  <button data-f="dir"><b>O Diretório de Nova Terra</b><small>Nave mais veloz</small></button>
+  <button data-f="mal"><b>A Malha</b><small>Escudos reforçados · diretrizes da Mente Coletiva</small></button>
+  <button data-f="kre"><b>Legião Krell</b><small>Poder de fogo +80%</small></button>
+  <button data-f="sem"><b>Os Sem-Bandeira</b><small>Mercadores · melhores preços</small></button>
+  <p class="small">WASD: acelerar/virar · ↑↓: inclinar · Shift: Pulse · F: laser/minerar · Q: scanner · E: sair/entrar · M: mapa · V: câmera · 1-4: usar recursos</p>
+</div>
+<div id="map" class="panel hide"></div>
+<div id="term" class="panel hide"></div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script src="script.js"></script>
